@@ -9,7 +9,15 @@ echo "🚀 Starting FriendlyStay Hostinger Deployment..."
 
 # Step 1: Deploy React Production Assets to public_html root
 echo "📦 1. Copying React Frontend assets..."
-cp -rf friendlystay-react/dist/* ./
+if [ ! -d "friendlystay-react/dist" ] || [ -z "$(ls -A friendlystay-react/dist 2>/dev/null)" ]; then
+    if command -v npm &> /dev/null; then
+        echo "⚛️ Building React Frontend..."
+        (cd friendlystay-react && npm install --production=false && npm run build)
+    fi
+fi
+if [ -d "friendlystay-react/dist" ]; then
+    cp -rf friendlystay-react/dist/* ./
+fi
 
 # Step 2: Configure Apache .htaccess for React SPA & Laravel /api routing
 echo "⚙️ 2. Generating main .htaccess..."

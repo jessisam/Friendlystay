@@ -61,7 +61,7 @@ class GuestConfirmationMail extends Mailable
                     </p>
 
                     <hr style='border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;'>
-                    <p style='font-size: 12px; color: #718096; text-align: center;'>FriendlyStay Homestay • Kolapakkam, Mugilivakkam & Valasaravakkam, Chennai</p>
+                    <p style='font-size: 12px; color: #718096; text-align: center;'>FriendlyStay Homestay • Kolapakkam, Mugalivakkam & Porur, Chennai</p>
                 </div>
             "
         );

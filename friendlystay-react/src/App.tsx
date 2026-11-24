@@ -4,10 +4,12 @@ import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
 import Home from './pages/Home';
 import Properties from './pages/Properties';
+import PropertyDetail from './pages/PropertyDetail';
 import Reviews from './pages/Reviews';
 import Contact from './pages/Contact';
 import AdminPanel from './admin/AdminPanel';
 import Terms from './pages/Terms';
+import About from './pages/About';
 
 
 const WhatsAppButton = () => (
@@ -35,8 +37,10 @@ const MainLayout = () => (
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/properties" element={<Properties />} />
+      <Route path="/properties/:slug" element={<PropertyDetail />} />
       <Route path="/reviews" element={<Reviews />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/about" element={<About />} />
       <Route path="/terms" element={<Terms />} />
     </Routes>
 

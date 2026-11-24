@@ -1,0 +1,23 @@
+<IfModule mod_rewrite.c>
+
+    RewriteEngine On
+
+    # Pass Authorization header through (JWT auth)
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # API -> Laravel public
+    RewriteCond %{REQUEST_URI} ^/api/
+    RewriteRule ^api/(.*)$ api/public/index.php [L,QSA]
+
+    # Remove trailing slash (301)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # SPA fallback -> per-route SEO head injection
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ spa.php [L]
+
+</IfModule>

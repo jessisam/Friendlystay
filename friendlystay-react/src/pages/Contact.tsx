@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Phone, Mail } from 'lucide-react';
+import { Phone, Mail, Instagram } from 'lucide-react';
 import { API_BASE_URL } from '../config/api';
+import usePageMeta from '../hooks/usePageMeta';
 
 interface FormErrors {
     name?: string;
@@ -9,6 +10,11 @@ interface FormErrors {
 }
 
 const Contact = () => {
+    usePageMeta(
+        'Contact & Book | Friendlystay Homestay Chennai - +91 98409 20824',
+        'Book your furnished stay in Kolapakkam, Mugalivakkam or Porur, Chennai. WhatsApp +91 98409 20824, email info@friendlystay.com or send an enquiry - we reply within 30 minutes.',
+        '/contact'
+    );
     const [submitted, setSubmitted] = useState(false);
     const [formData, setFormData] = useState({
         name: '',
@@ -63,8 +69,13 @@ const Contact = () => {
                 `${API_BASE_URL}/enquiry`,
                 {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(formData)
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        name: formData.name,
+                        phone: formData.phone,
+                        email: formData.email,
+                        message: formData.message
+                    })
                 }
             );
 
@@ -118,8 +129,9 @@ const Contact = () => {
                             </h2>
                             <div className="contact-info-cards" style={{ display: 'grid', gap: '1.5rem', marginTop: '2rem' }}>
                                 {[
-                                    { icon: <Phone size={24} />, title: 'Phone/Whatsapp', content: '+91 9840920824' },
+                                    { icon: <Phone size={24} />, title: 'Phone/Whatsapp', content: '+91 98409 20824' },
                                     { icon: <Mail size={24} />, title: 'Email', content: 'friendlystay1@gmail.com' },
+                                    { icon: <Instagram size={24} />, title: 'Instagram', content: '@friendlystay_homestay1', href: 'https://www.instagram.com/friendlystay_homestay1', external: true },
                                 ].map((item, i) => (
                                     <div key={i} className="contact-info-card" style={{
                                         display: 'flex', gap: '1rem', padding: '1.5rem',
@@ -129,7 +141,18 @@ const Contact = () => {
                                         <div className="contact-icon" style={{ color: 'var(--clr-primary)' }}>{item.icon}</div>
                                         <div>
                                             <h4 style={{ fontSize: '1.1rem', marginBottom: '0.2rem' }}>{item.title}</h4>
-                                            <p style={{ color: 'var(--clr-text-muted)' }}>{item.content}</p>
+                                            {item.href ? (
+                                                <a
+                                                    href={item.href}
+                                                    target={item.external ? '_blank' : undefined}
+                                                    rel={item.external ? 'noopener noreferrer' : undefined}
+                                                    style={{ color: 'var(--clr-text-muted)', textDecoration: 'none' }}
+                                                >
+                                                    {item.content} →
+                                                </a>
+                                            ) : (
+                                                <p style={{ color: 'var(--clr-text-muted)' }}>{item.content}</p>
+                                            )}
                                         </div>
                                     </div>
                                 ))}

@@ -1,3 +1,5 @@
+import usePageMeta from '../hooks/usePageMeta';
+
 const policies = [
     {
         number: '01',
@@ -75,6 +77,11 @@ const policies = [
 ];
 
 const Terms = () => {
+    usePageMeta(
+        'Stay Policies | Friendlystay Homestay Chennai',
+        'Friendlystay Homestay policies: payment (₹1,000 advance, 5% online fee), free cancellation up to 48h before check-in, pet policy ₹500/stay, smoking rules and ID requirements.',
+        '/terms'
+    );
     return (
         <main>
             <section className="page-hero">

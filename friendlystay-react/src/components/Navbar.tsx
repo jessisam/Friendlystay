@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { X } from 'lucide-react';
+import { useLogo } from '../hooks/useLogo';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const logoUrl = useLogo();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -23,7 +25,7 @@ const Navbar = () => {
                 <div className="container">
                     <Link to="/" className="nav-logo" onClick={closeMenu}>
                         <div className="nav-logo-circle">
-                            <img src="/Icon.png" alt="FriendlyStay Logo" />
+                            <img src={logoUrl || '/Icon.png'} alt="FriendlyStay Logo" />
                         </div>
                         <span className="nav-logo-text">Friendly<span className="text-gold">Stay</span></span>
                     </Link>
@@ -42,6 +44,11 @@ const Navbar = () => {
                         <li>
                             <NavLink to="/reviews" className={({ isActive }) => (isActive ? 'active' : '')} onClick={closeMenu}>
                                 Reviews
+                            </NavLink>
+                        </li>
+                        <li>
+                            <NavLink to="/about" className={({ isActive }) => (isActive ? 'active' : '')} onClick={closeMenu}>
+                                About
                             </NavLink>
                         </li>
                         <li>

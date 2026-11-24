@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { API_BASE_URL } from '../config/api';
+import usePageMeta from '../hooks/usePageMeta';
 
 interface Review {
     id: number;
@@ -27,6 +28,11 @@ interface FormErrors {
 }
 
 const Reviews = () => {
+    usePageMeta(
+        'Guest Reviews | Friendlystay Homestay Chennai - Verified Stays',
+        'Read verified guest reviews of Friendlystay Homestay Chennai. Furnished rooms in Kolapakkam, Mugalivakkam & Porur rated by real guests. Share your own stay experience.',
+        '/reviews'
+    );
     const [reviews, setReviews] = useState<Review[]>([]);
     const [loading, setLoading] = useState(true);
     const [formData, setFormData] = useState({
@@ -96,10 +102,10 @@ const Reviews = () => {
         try {
             const response = await fetch(`${API_BASE_URL}/reviews`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
                     name: formData.name,
-                    rating: parseInt(formData.rating),
+                    rating: String(parseInt(formData.rating)),
                     review: formData.review
                 })
             });
@@ -287,7 +293,7 @@ const Reviews = () => {
                                             <option value="">Select a property</option>
                                             <option value="Kolapakkam">Friendlystay – Kolapakkam</option>
                                             <option value="Elite">Friendlystay Elite – Mugalivakkam</option>
-                                            <option value="Prime">Friendlystay Prime – Valasaravakkam</option>
+                                            <option value="Prime">Friendlystay Prime – Porur</option>
                                         </select>
                                     </div>
                                     <div className="form-group">

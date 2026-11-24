@@ -95,8 +95,8 @@ const AdminReviews = ({ token }: { token: string }) => {
         try {
             const res = await fetch(`${API}/admin/reviews/${id}/reply`, {
                 method: 'PUT',
-                headers: authHeaders,
-                body: JSON.stringify({ reply })
+                headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ reply })
             });
             const data = await res.json();
             if (data.success) {

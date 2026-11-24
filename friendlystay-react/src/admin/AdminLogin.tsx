@@ -1,12 +1,14 @@
 import { useState } from 'react';
 
 import { API_BASE_URL as API } from '../config/api';
+import { useLogo } from '../hooks/useLogo';
 
 const AdminLogin = ({ onLogin }: { onLogin: (token: string) => void }) => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const logoUrl = useLogo();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -15,8 +17,8 @@ const AdminLogin = ({ onLogin }: { onLogin: (token: string) => void }) => {
         try {
             const res = await fetch(`${API}/admin/login`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, password })
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ username, password })
             });
             const data = await res.json();
             if (data.success) {
@@ -49,14 +51,20 @@ const AdminLogin = ({ onLogin }: { onLogin: (token: string) => void }) => {
                 boxShadow: '0 25px 50px rgba(0,0,0,0.3)'
             }}>
                 <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-                    <div style={{
-                        width: '60px', height: '60px',
-                        background: 'linear-gradient(135deg, #1e3a5f, #2563eb)',
-                        borderRadius: '12px',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        margin: '0 auto 1rem',
-                        fontSize: '1.5rem', color: 'white', fontWeight: 'bold'
-                    }}>FS</div>
+                    <img
+                        src={logoUrl || '/Icon.png'}
+                        alt="FriendlyStay Logo"
+                        style={{
+                            width: '72px', height: '72px',
+                            objectFit: 'contain',
+                            borderRadius: '50%',
+                            border: '2.5px solid #EF9F27',
+                            background: '#FDF6E6',
+                            padding: '4px',
+                            margin: '0 auto 1rem',
+                            display: 'block'
+                        }}
+                    />
                     <h2 style={{ color: '#1e3a5f', marginBottom: '0.5rem' }}>Admin Panel</h2>
                     <p style={{ color: '#64748b', fontSize: '0.9rem' }}>FriendlyStay Management</p>
                 </div>

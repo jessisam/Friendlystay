@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
+import { useLogo } from '../hooks/useLogo';
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
+    const logoUrl = useLogo();
 
     return (
         <footer className="footer">
@@ -10,7 +12,7 @@ const Footer = () => {
                     <div className="footer-brand">
                         <Link to="/" className="nav-logo">
                             <div className="nav-logo-circle">
-                                <img src="/Icon.png" alt="FriendlyStay Logo" />
+                                <img src={logoUrl || '/Icon.png'} alt="FriendlyStay Logo" />
                             </div>
                             <span className="nav-logo-text">Friendly<span className="text-gold">Stay</span></span>
                         </Link>
@@ -25,6 +27,7 @@ const Footer = () => {
                             <li><Link to="/">Home</Link></li>
                             <li><Link to="/properties">Properties</Link></li>
                             <li><Link to="/reviews">Reviews</Link></li>
+                            <li><Link to="/about">About</Link></li>
                             <li><Link to="/contact">Contact</Link></li>
                         </ul>
                     </div>

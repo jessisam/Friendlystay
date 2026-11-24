@@ -1,7 +1,9 @@
 # Hostinger Single Shared Hosting Package Builder
 
-$deployDir = "C:\Users\Admin\Documents\Projects\Friendlystay\hostinger_deploy"
-$zipFile = "C:\Users\Admin\Documents\Projects\Friendlystay\hostinger_public_html.zip"
+$baseDir = $PSScriptRoot
+if (-not $baseDir) { $baseDir = "D:\Friendlystay" }
+$deployDir = Join-Path $baseDir "hostinger_deploy"
+$zipFile = Join-Path $baseDir "hostinger_public_html.zip"
 
 Write-Host "1. Cleaning old deployment folder..."
 If (Test-Path $deployDir) { Remove-Item -Recurse -Force $deployDir }
@@ -11,7 +13,7 @@ New-Item -ItemType Directory -Path "$deployDir" -Force
 New-Item -ItemType Directory -Path "$deployDir\api" -Force
 
 Write-Host "2. Copying React production build..."
-Copy-Item -Recurse -Force "C:\Users\Admin\Documents\Projects\Friendlystay\friendlystay-react\dist\*" "$deployDir\"
+Copy-Item -Recurse -Force "$baseDir\friendlystay-react\dist\*" "$deployDir\"
 
 Write-Host "3. Creating main .htaccess for Hostinger public_html..."
 $mainHtaccess = @"
@@ -36,7 +38,7 @@ Set-Content -Path "$deployDir\.htaccess" -Value $mainHtaccess -Encoding UTF8
 
 Write-Host "4. Copying Laravel Backend to api/..."
 $excludeItems = @('vendor', 'node_modules', '.git', 'storage\logs\*', 'bootstrap\cache\*')
-Copy-Item -Recurse -Force "C:\Users\Admin\Documents\Projects\Friendlystay\friendlystay-laravel\*" "$deployDir\api\" -Exclude $excludeItems
+Copy-Item -Recurse -Force "$baseDir\friendlystay-laravel\*" "$deployDir\api\" -Exclude $excludeItems
 
 Write-Host "5. Creating Hostinger production .env for Laravel..."
 $laravelEnv = @"

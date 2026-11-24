@@ -45,19 +45,20 @@ const AdminProperties = ({ token }: { token: string }) => {
             const endpoint = isNew
                 ? `${API}/admin/properties`
                 : `${API}/admin/properties/${editing.id}`;
+const params = new URLSearchParams();
+            params.append('name', editing.name);
+            if (editing.description) params.append('description', editing.description);
+            if (editing.address) params.append('address', editing.address);
+            if (editing.price_min != null) params.append('price_min', String(editing.price_min));
+            if (editing.price_max != null) params.append('price_max', String(editing.price_max));
+            if (editing.whatsapp_link) params.append('whatsapp_link', editing.whatsapp_link);
+            (editing.amenities || []).forEach(a => params.append('amenities[]', a));
+            (editing.images || []).forEach(img => params.append('images[]', img));
+
             const res = await fetch(endpoint, {
                 method: isNew ? 'POST' : 'PUT',
-                headers,
-                body: JSON.stringify({
-                    name: editing.name,
-                    description: editing.description,
-                    address: editing.address,
-                    price_min: editing.price_min,
-                    price_max: editing.price_max,
-                    amenities: editing.amenities,
-                    whatsapp_link: editing.whatsapp_link,
-                    images: editing.images || [],
-                })
+                headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params
             });
             const data = await res.json();
             if (!res.ok || !data.success) {

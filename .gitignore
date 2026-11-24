@@ -1,6 +1,5 @@
 # React
 friendlystay-react/node_modules/
-friendlystay-react/dist/
 friendlystay-react/.env
 friendlystay-react/.env.local
 friendlystay-react/.agents/
@@ -13,6 +12,7 @@ friendlystay-laravel/storage/framework/views/
 friendlystay-laravel/bootstrap/cache/packages.php
 friendlystay-laravel/bootstrap/cache/services.php
 friendlystay-laravel/database/database.sqlite
+friendlystay-laravel/.phpunit.result.cache
 
 # Credentials & Sensitive Config (DO NOT PUSH)
 env_credentials.txt
@@ -34,3 +34,6 @@ Thumbs.db
 
 # Ignore old backend
 friendlystay-backend/
+.opencode/
+frontend-ig.tar.gz
+uploads/

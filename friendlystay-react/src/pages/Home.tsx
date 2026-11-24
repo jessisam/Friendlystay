@@ -1,7 +1,14 @@
 import Hero from '../components/Hero';
+import usePageMeta from '../hooks/usePageMeta';
 import aboutImage from '../assets/home1.jpg';
 
 const Home = () => {
+    usePageMeta(
+        'Friendlystay Homestay Chennai | Furnished Rooms & 2BHK from ₹1,500/Night',
+        'Furnished rooms & 2BHK homestays in Kolapakkam, Mugalivakkam & Porur, Chennai. AC, WiFi, kitchen, parking from ₹1,500/night. Pet friendly & couple friendly. WhatsApp +91 98409 20824.',
+        '/'
+    );
+
     return (
         <main>
             <Hero />
@@ -75,7 +82,7 @@ const Home = () => {
                                 src: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.2738813792425!2d80.14583177358986!3d13.01822311385737!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5261b07bd4b30d%3A0x790179ec8a0525e8!2sFriendlystay%20-%20Elite!5e0!3m2!1sen!2sin!4v1771651423737!5m2!1sen!2sin"
                             },
                             {
-                                title: 'FriendlyStay Prime - Valasaravakkam',
+                                title: 'FriendlyStay Prime - Porur',
                                 addr: '48, near Hotel Saravana bhavan, Sai Nagar, Porur, Chennai 600116',
                                 src: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.988814639765!2d80.16534297359027!3d13.036383813457643!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526165559b2cbb%3A0x82449a4ac1da796b!2sFriendlystay%20Prime!5e0!3m2!1sen!2sin!4v1771651505333!5m2!1sen!2sin"
                             }

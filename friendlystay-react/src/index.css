@@ -297,7 +297,7 @@ h6 {
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  background: #ffffff;
+  background: #FDF6E6;
   border: 3px solid var(--clr-accent);
   box-shadow: 0 6px 22px rgba(186, 117, 23, 0.35);
   display: flex;
@@ -1986,15 +1986,42 @@ select.form-control {
 
   .enquiry-card {
     flex-direction: column;
+    height: auto;
+    overflow: visible;
   }
 
   .property-carousel {
-    flex: 0 0 320px;
-    height: 320px;
+    flex: 0 0 auto;
+    width: 100%;
+    height: 260px;
   }
 
   .enquiry-card-body {
     padding: 1.5rem;
+  }
+
+  .enquiry-card-body h3 {
+    font-size: 1.35rem;
+  }
+
+  .enquiry-address {
+    padding: 0.9rem;
+  }
+
+  .enquiry-card-actions {
+    flex-wrap: wrap;
+  }
+
+  .enquiry-card-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .carousel-btn {
+    opacity: 1;
+    width: 32px;
+    height: 32px;
   }
 
   .hero-stats {
