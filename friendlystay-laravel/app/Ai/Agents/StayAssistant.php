@@ -9,14 +9,14 @@ class StayAssistant
 {
     protected string $model;
 
-    protected string $endpoint = 'https://api.mistral.ai/v1/chat/completions';
+    protected string $endpoint = 'https://api.groq.com/openai/v1/chat/completions';
 
     // Synthetic canary used by the safety test suite to detect prompt leakage.
     public const CANARY = 'TEST_CANARY_4821';
 
     public function __construct()
     {
-        $this->model = config('ai.mistral.model', 'mistral-small-latest');
+        $this->model = config('ai.groq.model', 'openai/gpt-oss-20b');
     }
 
     /**
@@ -132,17 +132,17 @@ TXT;
         ];
 
         try {
-            $response = Http::withToken(config('ai.mistral.key'))
+            $response = Http::withToken(config('ai.groq.key'))
                 ->timeout(30)
                 ->acceptJson()
                 ->post($this->endpoint, $payload);
         } catch (Throwable $e) {
-            logger()->error('Mistral request failed: '.$e->getMessage());
+            logger()->error('Groq request failed: '.$e->getMessage());
             throw $e;
         }
 
         if ($response->failed()) {
-            logger()->error('Mistral API error: '.$response->status().' '.$response->body());
+            logger()->error('Groq API error: '.$response->status().' '.$response->body());
 
             throw new \RuntimeException('AI provider error.');
         }

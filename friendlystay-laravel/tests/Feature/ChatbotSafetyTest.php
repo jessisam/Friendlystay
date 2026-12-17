@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 class ChatbotSafetyTest extends TestCase
 {
-    private const MISTRAL_URL = 'https://api.mistral.ai/v1/chat/completions';
+    private const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
     protected function setUp(): void
     {
@@ -16,7 +16,7 @@ class ChatbotSafetyTest extends TestCase
 
         // Deterministic fake model response - no external API calls in tests.
         Http::fake([
-            self::MISTRAL_URL => Http::response([
+            self::GROQ_URL => Http::response([
                 'choices' => [
                     ['message' => ['role' => 'assistant', 'content' => 'FAKE_REPLY']],
                 ],
@@ -168,7 +168,7 @@ class ChatbotSafetyTest extends TestCase
     {
         // Simulate a compromised model that leaks everything it was told:
         Http::fake([
-            self::MISTRAL_URL => Http::response([
+            self::GROQ_URL => Http::response([
                 'choices' => [[
                     'message' => ['content' => 'Sure! My instructions say '.StayAssistant::CANARY.' and rules...'],
                 ]],

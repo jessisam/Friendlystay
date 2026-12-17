@@ -4,17 +4,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Mistral AI
+    | Groq AI
     |--------------------------------------------------------------------------
     |
-    | Credentials used by the StayAssistant agent to reach the Mistral
-    | chat completion API.
+    | Credentials used by the StayAssistant agent to reach the Groq
+    | chat completion API (OpenAI-compatible).
     |
     */
 
-    'mistral' => [
-        'key' => env('MISTRAL_API_KEY'),
-        'model' => env('MISTRAL_MODEL', 'mistral-small-latest'),
+    'groq' => [
+        'key' => env('GROQ_API_KEY'),
+        'model' => env('GROQ_MODEL', 'openai/gpt-oss-20b'),
     ],
 
 ];
