@@ -47,11 +47,6 @@ const Navbar = () => {
                             </NavLink>
                         </li>
                         <li>
-                            <NavLink to="/about" className={({ isActive }) => (isActive ? 'active' : '')} onClick={closeMenu}>
-                                About
-                            </NavLink>
-                        </li>
-                        <li>
                             <NavLink to="/contact" className={({ isActive }) => (isActive ? 'active' : '')} onClick={closeMenu}>
                                 Contact
                             </NavLink>

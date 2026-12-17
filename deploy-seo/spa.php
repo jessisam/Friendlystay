@@ -58,11 +58,6 @@ const ROUTES = [
         'title' => 'Contact & Book | Friendlystay Homestay Chennai - +91 98409 20824',
         'description' => 'Book your furnished stay in Kolapakkam, Mugalivakkam or Porur, Chennai. WhatsApp +91 98409 20824, email info@friendlystay.com or send an enquiry - we reply within 30 minutes.',
     ],
-    '/about' => [
-        'title' => 'About Us | Friendlystay Homestay Chennai - Family-Run Stays in West Chennai',
-        'description' => 'Learn about Friendlystay Homestay - a family-run homestay with furnished rooms and 2BHK flats in Kolapakkam, Mugalivakkam & Porur, Chennai. Clean, pet friendly, couple friendly stays from ₹1,500/night.',
-        'jsonld' => '{"@context":"https://schema.org","@type":"AboutPage","name":"About Friendlystay Homestay Chennai","url":"https://friendlystayhomestay.in/about","description":"Family-run homestay offering furnished rooms and 2BHK flats in Kolapakkam, Mugalivakkam and Porur, west Chennai.","isPartOf":{"@id":"https://friendlystayhomestay.in/#website"},"about":{"@id":"https://friendlystayhomestay.in/#organization"}}',
-    ],
     '/terms' => [
         'title' => 'Stay Policies | Friendlystay Homestay Chennai',
         'description' => 'Friendlystay Homestay policies: payment (₹1,000 advance, 5% online fee), free cancellation up to 48h before check-in, pet policy ₹500/stay, smoking rules and ID requirements.',

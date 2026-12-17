@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
@@ -9,7 +9,6 @@ import Reviews from './pages/Reviews';
 import Contact from './pages/Contact';
 import AdminPanel from './admin/AdminPanel';
 import Terms from './pages/Terms';
-import About from './pages/About';
 
 
 const WhatsAppButton = () => (
@@ -40,8 +39,8 @@ const MainLayout = () => (
       <Route path="/properties/:slug" element={<PropertyDetail />} />
       <Route path="/reviews" element={<Reviews />} />
       <Route path="/contact" element={<Contact />} />
-      <Route path="/about" element={<About />} />
       <Route path="/terms" element={<Terms />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
 
     <Footer />
