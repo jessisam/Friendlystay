@@ -14,7 +14,7 @@ interface HistoryEntry {
 }
 
 const WELCOME_TEXT = "👋 Hello! Welcome to Friendlystay Homestay.\n\nI can help you with bookings, pricing, amenities, and more. What would you like to know?";
-const QUICK_ACTIONS = ['Room Availability', 'Pricing', 'Locations', 'Amenities', 'Book Now', 'Contact Us'];
+const QUICK_ACTIONS = ['Pricing', 'Locations', 'Amenities', 'Contact Us'];
 
 // Keeps the payload small; the backend also enforces its own cap
 const MAX_HISTORY_SENT = 10;
